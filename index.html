@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LHRC — SoA Training | Lakeshore Hospital</title>
+<style>
+:root {
+  --blue: #1A3C6E;
+  --blue2: #2563EB;
+  --teal: #0E7490;
+  --red: #DC2626;
+  --green: #16A34A;
+  --amber: #D97706;
+  --bg: #F0F4FA;
+  --card: #FFFFFF;
+  --border: #DDE3EE;
+  --text: #1E293B;
+  --muted: #64748B;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+/* HEADER */
+.site-header { background: var(--blue); color: #fff; }
+.header-inner { max-width: 960px; margin: 0 auto; padding: 24px 24px 18px; }
+.header-logo { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 6px; }
+.header-title { font-size: 21px; font-weight: 700; line-height: 1.3; }
+.header-sub { font-size: 13px; color: rgba(255,255,255,0.6); margin-top: 4px; }
+.header-bar { background: rgba(0,0,0,0.25); padding: 8px 24px; font-size: 12px; color: rgba(255,255,255,0.65); }
+.header-bar-inner { max-width: 960px; margin: 0 auto; }
+
+/* NAV TABS */
+.nav-tabs { background: rgba(0,0,0,0.18); display: flex; gap: 0; max-width: 960px; margin: 0 auto; padding: 0 24px; }
+.nav-tab { padding: 11px 20px; font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.6); cursor: pointer; border-bottom: 3px solid transparent; transition: color .15s, border-color .15s; }
+.nav-tab.active { color: #fff; border-bottom-color: #60A5FA; }
+.nav-tab:hover { color: rgba(255,255,255,0.9); }
+
+/* MAIN */
+.main { max-width: 960px; margin: 0 auto; padding: 32px 20px 60px; }
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* CALLOUT */
+.callout { border-radius: 9px; padding: 16px 20px; margin-bottom: 24px; font-size: 14px; line-height: 1.75; }
+.callout-amber { background: #FEF3C7; border-left: 4px solid var(--amber); color: #78350F; }
+.callout-amber strong { color: #92400E; }
+.callout-blue { background: #EFF6FF; border-left: 4px solid var(--blue2); color: #1E3A5F; }
+.callout-red { background: #FEF2F2; border-left: 4px solid var(--red); color: #7F1D1D; }
+.callout-green { background: #F0FDF4; border-left: 4px solid var(--green); color: #14532D; }
+
+/* DEPT GRID */
+.intro-heading { font-size: 17px; font-weight: 700; color: var(--blue); margin-bottom: 5px; }
+.intro-sub { font-size: 14px; color: var(--muted); margin-bottom: 22px; }
+.dept-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin-bottom: 10px; }
+.dept-card { background: var(--card); border: 2px solid var(--border); border-radius: 12px; padding: 18px 16px; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+.dept-card:hover { border-color: var(--blue2); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+.dept-card.selected { border-color: var(--blue); background: #EFF6FF; }
+.dept-card .icon { font-size: 24px; margin-bottom: 7px; }
+.dept-card .name { font-weight: 700; font-size: 14.5px; color: var(--blue); margin-bottom: 3px; }
+.dept-card .desc { font-size: 12px; color: var(--muted); line-height: 1.4; }
+.dept-card.selected .desc { color: #3B82F6; }
+.start-btn { margin-top: 22px; background: var(--blue); color: #fff; border: none; border-radius: 8px; padding: 13px 32px; font-size: 15px; font-weight: 700; cursor: pointer; display: none; }
+.start-btn:hover { background: #153166; }
+.start-btn.visible { display: inline-block; }
+
+/* SOA REFERENCE */
+.soa-section { margin-bottom: 36px; }
+.soa-section-title { font-size: 16px; font-weight: 700; color: var(--blue); border-bottom: 2px solid var(--blue); padding-bottom: 8px; margin-bottom: 16px; display: flex; align-items: center; gap: 9px; }
+.soa-num { background: var(--blue); color: #fff; width: 26px; height: 26px; border-radius: 50%; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.soa-intro { font-size: 14px; color: var(--muted); margin-bottom: 14px; line-height: 1.6; }
+.soa-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 12px; }
+.soa-table th { background: var(--blue); color: #fff; padding: 9px 12px; text-align: left; font-weight: 600; }
+.soa-table td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.5; }
+.soa-table tr:last-child td { border-bottom: none; }
+.soa-table tr:nth-child(even) td { background: #F8FAFC; }
+.pill { display: inline-block; padding: 2px 9px; border-radius: 12px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+.p-blue { background: #DBEAFE; color: #1E40AF; }
+.p-green { background: #DCFCE7; color: #166534; }
+.p-amber { background: #FEF3C7; color: #92400E; }
+.p-red { background: #FEE2E2; color: #991B1B; }
+.p-purple { background: #EDE9FE; color: #5B21B6; }
+.key-rule { background: #FEF3C7; border: 1px solid #FCD34D; border-radius: 7px; padding: 11px 14px; font-size: 13.5px; margin-bottom: 10px; line-height: 1.6; color: #78350F; }
+.key-rule strong { color: #92400E; }
+.soa-divider { border: none; border-top: 1px solid var(--border); margin: 30px 0; }
+
+/* QUIZ */
+.quiz-dept-label { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+.q-badge { background: var(--blue); color: #fff; font-size: 12px; font-weight: 700; padding: 4px 14px; border-radius: 20px; }
+.q-title { font-size: 18px; font-weight: 700; color: var(--blue); }
+.prog-row { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+.prog-track { flex: 1; height: 7px; background: var(--border); border-radius: 4px; overflow: hidden; }
+.prog-fill { height: 7px; border-radius: 4px; background: var(--blue2); transition: width .35s; }
+.prog-text { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.q-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 16px; }
+.q-num { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin-bottom: 8px; }
+.q-text { font-size: 15px; font-weight: 600; line-height: 1.55; margin-bottom: 18px; }
+.options { display: flex; flex-direction: column; gap: 9px; }
+.opt { display: flex; align-items: flex-start; gap: 11px; padding: 12px 16px; border: 1.5px solid var(--border); border-radius: 9px; cursor: pointer; font-size: 14px; line-height: 1.5; transition: background .12s, border-color .12s; }
+.opt:hover { background: #F1F5F9; border-color: #94A3B8; }
+.opt .ltr { flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; background: #E2E8F0; color: var(--text); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.opt.correct { background: #F0FDF4; border-color: #4ADE80; }
+.opt.correct .ltr { background: var(--green); color: #fff; }
+.opt.wrong { background: #FEF2F2; border-color: #FCA5A5; }
+.opt.wrong .ltr { background: var(--red); color: #fff; }
+.opt.disabled { cursor: default; }
+.feedback { margin-top: 14px; padding: 11px 15px; border-radius: 7px; font-size: 13.5px; line-height: 1.6; display: none; }
+.feedback.show { display: block; }
+.feedback.ok { background: #F0FDF4; color: #166534; }
+.feedback.bad { background: #FEF2F2; color: #991B1B; }
+.q-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+.btn { border: none; border-radius: 8px; padding: 11px 24px; font-size: 14px; font-weight: 700; cursor: pointer; }
+.btn-primary { background: var(--blue2); color: #fff; }
+.btn-primary:hover { background: #1D4ED8; }
+.btn-primary:disabled { background: var(--border); color: var(--muted); cursor: not-allowed; }
+.btn-ghost { background: transparent; color: var(--blue2); border: 1.5px solid var(--blue2); }
+.btn-ghost:hover { background: #EFF6FF; }
+.btn-dark { background: var(--blue); color: #fff; }
+.btn-dark:hover { background: #153166; }
+
+/* SCORE */
+.score-wrap { text-align: center; padding: 30px 20px; }
+.score-circle { width: 120px; height: 120px; border-radius: 50%; border: 6px solid var(--blue); display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0 auto 20px; }
+.score-num { font-size: 32px; font-weight: 800; color: var(--blue); }
+.score-denom { font-size: 13px; color: var(--muted); }
+.sc-msg { font-size: 17px; font-weight: 700; margin-bottom: 7px; }
+.sc-sub { font-size: 14px; color: var(--muted); margin-bottom: 24px; }
+.cert-box { background: var(--card); border: 2px solid var(--blue); border-radius: 12px; padding: 26px; max-width: 480px; margin: 0 auto 24px; }
+.cert-box .ct { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-bottom: 5px; }
+.cert-box .cn { font-size: 19px; font-weight: 700; color: var(--blue); margin-bottom: 3px; }
+.cert-box .cd { font-size: 13px; color: var(--muted); }
+.score-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+footer { text-align: center; font-size: 12px; color: var(--muted); padding: 20px; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+
+<div class="site-header">
+  <div class="header-inner">
+    <div class="header-logo">Lakeshore Hospital and Research Centre Limited</div>
+    <div class="header-title">Financial Schedule of Authority — Training Module</div>
+    <div class="header-sub">DocuSign Routing · Approval Authorities · Documentation Standards</div>
+  </div>
+  <div class="header-bar"><div class="header-bar-inner">SoA effective 20 May 2026 &nbsp;|&nbsp; Approved by GCEO Abhishek Poduri &nbsp;|&nbsp; Mandatory for all staff involved in approvals &amp; DocuSign routing</div></div>
+  <div class="nav-tabs">
+    <div class="nav-tab active" onclick="showTab('screen-intro')">🏠 Home</div>
+    <div class="nav-tab" onclick="showTab('screen-soa')">📖 Study the SoA</div>
+    <div class="nav-tab" id="tab-quiz" onclick="showTab('screen-quiz')" style="display:none;">✏ Assessment</div>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ──────────── SCREEN: INTRO ──────────── -->
+<div class="screen active" id="screen-intro">
+  <div class="callout callout-amber">
+    <strong>Message from GCEO (27 May 2026):</strong> "Despite previous reminders, I continue to receive DocuSign requests for Work Orders that do not require my approval. Please adhere to the revised Schedule of Authority and follow the defined protocol to avoid unnecessary delays. Additionally, please ensure proper documentation hygiene — avoid handwritten notes on approval pages and ensure correct columns are assigned in DocuSign, particularly for Biomedical orders."
+  </div>
+  <div class="intro-heading">Welcome to the SoA Compliance Training</div>
+  <div class="intro-sub">Recommended: read the SoA reference first (📖 Study the SoA tab), then return here to select your department and take your 10-question assessment.</div>
+  <div class="dept-grid" id="dept-grid">
+    <div class="dept-card" data-dept="general" onclick="selectDept(this)">
+      <div class="icon">🏥</div><div class="name">General</div><div class="desc">Core SoA concepts applicable to all staff</div>
+    </div>
+    <div class="dept-card" data-dept="hr" onclick="selectDept(this)">
+      <div class="icon">👥</div><div class="name">HR</div><div class="desc">Hiring, salary fixation, advances, increments, welfare</div>
+    </div>
+    <div class="dept-card" data-dept="finance" onclick="selectDept(this)">
+      <div class="icon">💰</div><div class="name">Finance</div><div class="desc">Discounts, debtors, invoices, treasury, tariff</div>
+    </div>
+    <div class="dept-card" data-dept="stores" onclick="selectDept(this)">
+      <div class="icon">📦</div><div class="name">Stores / SCM</div><div class="desc">Purchase orders, rate contracts, vendor management</div>
+    </div>
+    <div class="dept-card" data-dept="biomedical" onclick="selectDept(this)">
+      <div class="icon">🩺</div><div class="name">Biomedical</div><div class="desc">Medical equipment R&amp;M, lab testing, Capex</div>
+    </div>
+    <div class="dept-card" data-dept="engineering" onclick="selectDept(this)">
+      <div class="icon">🔧</div><div class="name">Engineering</div><div class="desc">Utilities, rent, work orders, FM outsourcing</div>
+    </div>
+    <div class="dept-card" data-dept="purchase" onclick="selectDept(this)">
+      <div class="icon">🛒</div><div class="name">Purchase</div><div class="desc">Work orders, professional services, IT, marketing, consultants</div>
+    </div>
+  </div>
+  <button class="btn btn-dark start-btn" id="start-btn" onclick="startQuiz()">Start Assessment →</button>
+</div>
+
+<!-- ──────────── SCREEN: SOA REFERENCE ──────────── -->
+<div class="screen" id="screen-soa">
+
+  <div class="callout callout-blue">
+    <strong>How to use this reference:</strong> Read through each section carefully before taking your assessment. The key rules highlighted in yellow are the most commonly misunderstood — pay particular attention to Work Order value bands and the specific categories that always require GCEO approval.
+  </div>
+
+  <!-- SECTION 1: TARIFF -->
+  <div class="soa-section">
+    <div class="soa-section-title"><span class="soa-num">1</span> Section 1 — Tariff</div>
+    <div class="soa-intro">Covers patient treatment tariff, customer agreements, discounts, debtors disallowance, and bad-debt write-off. These rules apply to Billing, Finance, and Marketing teams.</div>
+    <table class="soa-table">
+      <thead><tr><th>Ref</th><th>Transaction</th><th>Initiate</th><th>Recommend</th><th>Approve</th></tr></thead>
+      <tbody>
+        <tr><td>1.1</td><td>Walk-in tariff — within +30% / −15% of Board-approved rate</td><td>Finance / Billing &amp; Mktg</td><td>Tariff Committee</td><td><span class="pill p-purple">GCEO</span></td></tr>
+        <tr><td>1.2</td><td>Tariff revision beyond +30% / −15% band</td><td>Finance / Billing &amp; Mktg</td><td>Tariff Committee / GCEO</td><td><span class="pill p-red">Board</span></td></tr>
+        <tr><td>1.3</td><td>Customer Agreement for Treatment (non walk-in)</td><td>Marketing</td><td>CFO, CEO</td><td><span class="pill p-amber">GCOO</span></td></tr>
+        <tr><td>1.4</td><td>Patient Bill Discount — up to ₹2,500</td><td>Doctor / Patient</td><td>Finance Team</td><td><span class="pill p-blue">CFO</span></td></tr>
+        <tr><td>1.5</td><td>Patient Bill Discount — up to ₹10,000</td><td>Doctor / Patient</td><td>Billing Dept, CFO</td><td><span class="pill p-amber">GCOO</span></td></tr>
+        <tr><td>1.6</td><td>Patient Bill Discount — above ₹10,000</td><td>Doctor / Patient</td><td>CFO, CEO, GCOO</td><td><span class="pill p-purple">GCEO</span></td></tr>
+        <tr><td>1.7</td><td>Debtors Disallowance — up to 3% or ₹10,000 (lower)</td><td>Marketing / Insurance</td><td>Finance Team</td><td><span class="pill p-blue">CFO</span></td></tr>
+        <tr><td>1.8</td><td>Debtors Disallowance — up to 5% or ₹20,000 (lower)</td><td>Marketing / Insurance</td><td>Finance Team, CFO</td><td><span class="pill p-amber">GCOO</span></td></tr>
+        <tr><td>1.9</td><td>Debtors Disallowance — unlimited</td><td>Marketing / Insurance</td><td>Finance Team, CFO, CEO, GCOO</td><td><span class="pill p-purple">GCEO</span></td></tr>
+      </tbody>
+    </table>
+    <div class="key-rule">⚠ <strong>Key Rule:</strong> Each patient bill may have only one discount applied. Where a single episode of care generates multiple bills, the cumulative discount across all related bills must not exceed the tier limit. <strong>Bill-splitting to bypass a tier is a compliance violation.</strong></div>
+  </div>
+  <hr class="soa-divider">
+
+  <!-- SECTION 2: PROCUREMENT -->
+  <div class="soa-section">
+    <div class="soa-section-title"><span class="soa-num">2</span> Section 2 — Procurement</div>
+    <div class="soa-intro">Covers rate contracts, POs, Work Orders, vendor contracts, consultants, medical equipment, IT, and lab testing. <strong>This is the most commonly mis-routed section in DocuSign.</strong></div>
+    <table class="soa-table">
+      <thead><tr><th>Ref</th><th>Transaction</th><th>Initiate</th><th>Recommend</th><th>Approve</th></tr></thead>
+      <tbody>
+        <tr><td>2.1</td><td>Rate Contract — ₹5L &amp; above (single item)</td><td>SCM Head</td><td>CFO, CEO, GCOO</td><td><span class="pill p-purple">GCEO</span></td></tr>
+        <tr><td>2.2</td><td>Rate Contract — up to ₹5L (single item)</td><td>SCM Head</td><td>CFO, CEO</td><td><span class="pill p-amber">GCOO</span></td></tr>
+        <tr><td>2.3</td><td>Purchase Order — up to ₹2L</td><td>SCM Head</td><td>Finance Team</td><td><span class="pill p-blue">CFO</span></td></tr>
+        <tr><td>2.4</td><td>Purchase Order — ₹2L to ₹5L</td><td>SCM Head</td><td>CFO</td><td><span class="pill p-green">CEO</span></td></tr>
+        <tr><td>2.5</td><td>Purchase Order — ₹5L to ₹10L</td><td>SCM Head</td><td>CFO, CEO</td><td><span class="pill p-amber">GCOO</span></td></tr>
+        <tr><td>2.6</td><td>Purchase Order — above ₹10L</td><td>SCM Head</td><td>CFO, CEO, GCOO</td><td><span class="pill p-purple">GCEO</span></td></tr>
+        <tr><td>2.7</td><td>Work / Service Order — up to ₹2L</td><td>SCM Head</td><td>Finance Team</td><td><span class="pill p-blue">CFO</span></td></tr>
+        <tr><td>2.8</td><td>Work / Service Order — ₹2L to ₹5L</td><td>User Dept</td><td>SCM Head, Finance Team, CFO</td><td><span class="pill p-green">CEO</span></td></tr>
+        <tr><td>2.9</td><td>Work / Service Order — ₹5L to ₹10L</td><td>User Dept</td><td>SCM Head, CFO, CEO</td><td><span class="pill p-amber">GCOO</span></td></tr>
+        <tr><td>2.10</td><td>Work / Service Order — ₹10L &amp; above</td><td>User Dept</td><td>SCM Head, CFO, CEO, GCOO</td><td><span class="pill p-purple">GCEO</span></td></tr>
+        <tr><td>2.11</td><td>Vendor renegotiation / restructuring / termination</td><td>SCM Head</td><td>CFO, CEO</td><td><span class="pill p-amber">GCOO</span></td></tr>
+        <tr><td>2.12</td><td>Marketing / Publicity — up to ₹5L/month/agency</td><td>Marketing Head</td><td>CFO, CEO</td><td><span class="pill p-amber">GCOO</span></td></tr>
+        <tr><td>2.13</td><td>Marketing / Publicity — ₹5L to ₹10L/month/agency</td><td>Marketing Head</td><td>CFO, CEO, GCOO</td><td><span class="pill p-purple">GCEO</span></td></tr>
+        <tr><td>2.14</td><td>Professional Services</td><td>User Dept / SCM Head</td><td>CFO, GCOO</td><td><span class="pill p-purple">GCEO</span></td></tr>
+        <tr><td>2.15</td><td>Clinical Consultants — fee up to ₹10L/month</td><td>GMHR / CFO</td><td>CEO, GCOO</td><td><span class="pill p-purple">GCEO</span></td></tr>
+        <tr><td>2.16</td><td>Clinical Consultants — fee above ₹10L/month</td><td>GMHR / CFO</td><td>CEO, GCEO</td><td><span class="pill p-red">Remuneration Committee / Board</span></td></tr>
+        <tr><td>2.17</td><td>IT Solutions &amp; Op-tech — up to ₹1Cr/system</td><td>SCM Head, IT Head</td><td>CFO, CSO, GCOO</td><td><span class="pill p-purple">GCEO</span></td></tr>
+        <tr><td>2.18</td><td>Lab Testing — Outsourcing of billable services</td><td>HoD, SCM Head, Biomedical</td><td>CFO</td><td><span class="pill p-green">CEO</span></td></tr>
+      </tbody>
+    </table>
+    <div class="key-rule">⚠ <strong>Critical — Work Order Value Bands:</strong> The GCEO (Abhishek) approves <strong>only WOs of ₹10L and above</strong>. For ₹5L–₹10L it is GCOO; for ₹2L–₹5L it is CEO; for up to ₹2L it is CFO. Routing a ₹3L or ₹8L order to the GCEO is a process error and creates unnecessary delays.</div>
+  </div>
+  <hr class="soa-divider">
+
+  <!-- SECTION 3: INVOICE APPROVAL -->
+  <div class="soa-section">
+    <div class="soa-section-title"><span class="soa-num">3</span> Section 3 — Invoice Approval</div>
+    <div class="soa-intro">Applies to invoices across Opex, Capex, outsourcing, marketing, R&amp;M, utilities, rent, lab, doctor payouts, and finance charges. <strong>This section only applies to invoices within an already-approved PO or WO.</strong></div>
+    <table class="soa-table">
+      <thead><tr><th>Ref</th><th>Invoice Type</th><th>Initiate</th><th>Recommend</th><th>Approve</th></tr></thead>
+      <tbody>
+        <tr><td>3.1</td><td>Opex — within approved PO/WO</td><td>Stores Head / Engineering</td><td>Finance Team</td><td><span class="pill p-blue">CFO</span></td></tr>
+        <tr><td>3.2</td><td>Capex — within approved PO/WO</td><td>Stores / Biomedical / Engineering</td><td>Finance Team</td><td><span class="pill p-blue">CFO</span></td></tr>
+        <tr><td>3.3</td><td>Outsourcing — HK, Security, F&amp;B, Laundry, Catering, FM</td><td>User Dept</td><td>CFO</td><td><span class="pill p-green">CEO</span></td></tr>
+        <tr><td>3.4</td><td>Marketing &amp; Digital agencies (within agency cap)</td><td>Mgr Comm</td><td>CFO</td><td><span class="pill p-green">CEO</span></td></tr>
+        <tr><td>3.5</td><td>IT Solutions &amp; Op-tech platforms</td><td>IT Head / CSO</td><td>CFO</td><td><span class="pill p-green">CEO</span></td></tr>
+        <tr><td>3.6</td><td>R&amp;M — Medical Equipment</td><td>HoD &amp; Biomedical</td><td>CFO</td><td><span class="pill p-green">CEO</span></td></tr>
+        <tr><td>3.7</td><td>Utilities — up to ₹5L</td><td>HoD</td><td>Finance Team</td><td><span class="pill p-blue">CFO</span></td></tr>
+        <tr><td>3.8</td><td>Utilities — ₹5L to ₹10L</td><td>HoD</td><td>CFO</td><td><span class="pill p-green">CEO</span></td></tr>
+        <tr><td>3.9</td><td>Utilities — above ₹10L</td><td>HoD</td><td>CFO, CEO</td><td><span class="pill p-amber">GCOO</span></td></tr>
+        <tr><td>3.10</td><td>Rent — up to ₹5L</td><td>GMHR / Facilities</td><td>CFO</td><td><span class="pill p-green">CEO</span></td></tr>
+        <tr><td>3.11</td><td>Rent — above ₹5L</td><td>GMHR / Facilities</td><td>CFO, CEO</td><td><span class="pill p-amber">GCOO</span></td></tr>
+        <tr><td>3.12</td><td>Outsourced Lab Charges — up to ₹5L</td><td>HoD</td><td>CFO</td><td><span class="pill p-green">CEO</span></td></tr>
+        <tr><td>3.13</td><td>Outsourced Lab Charges — above ₹5L</td><td>HoD</td><td>CFO, CEO</td><td><span class="pill p-amber">GCOO</span></td></tr>
+        <tr><td>3.14</td><td>Doctor Payout (within signed contract)</td><td>GMHR</td><td>Finance Team</td><td><span class="pill p-blue">CFO</span></td></tr>
+        <tr><td>3.15</td><td>Taxes on facility and property</td><td>CS / GMHR</td><td>Finance Team</td><td><span class="pill p-blue">CFO</span></td></tr>
+        <tr><td>3.16</td><td>Finance Charges — Bank &amp; Credit Card</td><td>—</td><td>Finance Team</td><td><span class="pill p-blue">CFO</span></td></tr>
+        <tr><td>3.17</td><td>Finance Charges — Interest (borrowing-related)</td><td>—</td><td>Finance Team</td><td><span class="pill p-blue">CFO</span></td></tr>
+      </tbody>
+    </table>
+    <div class="key-rule">⚠ <strong>Key Rule:</strong> Invoice approval (Section 3) only applies to invoices that correspond to an <strong>already-approved PO or Work Order</strong>. Never process an invoice without a corresponding approved WO/PO in place first. Note: <strong>R&amp;M of Medical Equipment (3.6) always goes to CEO</strong> — GCOO and GCEO are not in this chain.</div>
+  </div>
+  <hr class="soa-divider">
+
+  <!-- SECTION 4: CAPEX & TREASURY -->
+  <div class="soa-section">
+    <div class="soa-section-title"><span class="soa-num">4</span> Section 4 — Capex, Investments &amp; Treasury</div>
+    <div class="soa-intro">Covers annual budget, capital expenditure, borrowings, fund transfers, surplus investments, and cash payments/receipts.</div>
+    <table class="soa-table">
+      <thead><tr><th>Ref</th><th>Transaction</th><th>Initiate</th><th>Recommend</th><th>Approve</th></tr></thead>
+      <tbody>
+        <tr><td>4.1</td><td>Overall Annual Budget</td><td>CFO, CEO</td><td>GCOO, GCEO</td><td><span class="pill p-red">Board</span></td></tr>
+        <tr><td>4.2</td><td>Capex — within approved annual budget</td><td>User Dept, Biomedical, SCM Head</td><td>CFO, CEO</td><td><span class="pill p-red">Executive Committee</span></td></tr>
+        <tr><td>4.3</td><td>Capex — within EC-approved budget</td><td>User Dept, Biomedical, SCM Head, CEO</td><td>Procurement Committee</td><td><span class="pill p-purple">GCEO</span></td></tr>
+        <tr><td>4.4</td><td>Capex — Unbudgeted</td><td>User Dept, SCM Head, CFO, CEO</td><td>GCEO</td><td><span class="pill p-red">Board</span></td></tr>
+        <tr><td>4.5</td><td>Borrowings, mortgages, guarantees</td><td>CFO</td><td>CEO, GCOO, GCEO</td><td><span class="pill p-red">Board</span></td></tr>
+        <tr><td>4.6</td><td>Fund transfer within banks (day-to-day)</td><td>—</td><td>Finance Team</td><td><span class="pill p-blue">CFO</span></td></tr>
+        <tr><td>4.7</td><td>Investment in FDs / CDs (scheduled commercial banks)</td><td>Finance Team</td><td>CFO, GCOO/CEO</td><td><span class="pill p-purple">GCEO</span></td></tr>
+        <tr><td>4.8</td><td>G-Sec / State Govt / T-Bills (RBI)</td><td>Finance Team</td><td>CFO, GCOO/CEO</td><td><span class="pill p-purple">GCEO</span></td></tr>
+        <tr><td>4.9</td><td>Liquid / overnight Mutual Funds (AAA-rated)</td><td>Finance Team</td><td>CFO, GCOO/CEO</td><td><span class="pill p-purple">GCEO</span></td></tr>
+        <tr><td>4.10</td><td>Any other investment instrument</td><td>Finance Team</td><td>CFO, GCOO, GCEO</td><td><span class="pill p-red">Board</span></td></tr>
+        <tr><td>4.11</td><td>Cash — Patient Refund up to ₹9,999</td><td>Doctor</td><td>Billing Manager</td><td><span class="pill p-blue">CFO</span></td></tr>
+        <tr><td>4.12</td><td>Cash — Other payments up to ₹9,999</td><td>HoD</td><td>CFO</td><td><span class="pill p-green">CEO</span></td></tr>
+        <tr><td>4.13</td><td>Bank Payments / Cheques / BoE</td><td colspan="3" style="color:var(--muted);">As per Board authorisation</td></tr>
+        <tr><td>4.14</td><td>Cash Receipts — Patient Treatment (up to ₹2L/patient)</td><td>—</td><td>Billing Manager</td><td style="color:var(--muted);">As per Policy</td></tr>
+        <tr><td>4.15</td><td>Cash Receipts — Others (up to ₹2L/transaction)</td><td>HoD</td><td>Finance Team</td><td><span class="pill p-blue">CFO &amp; CEO</span></td></tr>
+      </tbody>
+    </table>
+    <div class="key-rule">⚠ <strong>Key Rule:</strong> All surplus fund investments (FDs, G-Sec, Mutual Funds) require GCEO approval. Unbudgeted Capex and all borrowing decisions require <strong>Board approval</strong> — these cannot be approved internally.</div>
+  </div>
+  <hr class="soa-divider">
+
+  <!-- SECTION 5: HR -->
+  <div class="soa-section">
+    <div class="soa-section-title"><span class="soa-num">5</span> Section 5 — Human Resources</div>
+    <div class="soa-intro">Covers salary fixation, hiring, overtime, staff welfare, disbursements, incentives, advances, and credit billing. Primarily relevant to HR, but all HoDs should understand hiring and welfare thresholds.</div>
+    <table class="soa-table">
+      <thead><tr><th>Ref</th><th>Transaction</th><th>Initiate</th><th>Recommend</th><th>Approve</th></tr></thead>
+      <tbody>
+        <tr><td>5.1</td><td>Salary Fixation — within Min Wages &amp; up to ₹5L/month (in Board-approved bands)</td><td>GMHR</td><td>CFO, CEO</td><td><span class="pill p-amber">GCOO</span></td></tr>
+        <tr><td>5.2</td><td>Salary Fixation — above ₹5L–₹10L/month (non-KMP)</td><td>GMHR</td><td>CFO, CEO, GCOO</td><td><span class="pill p-purple">GCEO</span></td></tr>
+        <tr><td>5.3</td><td>KMP Hiring / Salary Fixation / Structuring</td><td>—</td><td>Nomination &amp; Remuneration Committee</td><td><span class="pill p-red">Board</span></td></tr>
+        <tr><td>5.4</td><td>Hiring / Suspension / Dismissal — non-KMP staff</td><td>HoD / GMHR</td><td>CFO, CEO, GCOO</td><td><span class="pill p-purple">GCEO</span></td></tr>
+        <tr><td>5.5</td><td>Overtime / Shift / Leave / Holiday Policy</td><td>HoD</td><td>CFO, CEO</td><td><span class="pill p-amber">GCOO</span></td></tr>
+        <tr><td>5.6</td><td>Staff Welfare — up to ₹10,000</td><td>HoD</td><td>CFO, GMHR</td><td><span class="pill p-green">CEO</span></td></tr>
+        <tr><td>5.7</td><td>Staff Welfare — above ₹10,000</td><td>HoD</td><td>GMHR / CFO / CEO</td><td><span class="pill p-amber">GCOO</span></td></tr>
+        <tr><td>5.8</td><td>Annual Increments (within 10% of Board-approved outlay)</td><td>Dept Head</td><td>CFO &amp; GMHR / CEO / GCOO</td><td><span class="pill p-purple">GCEO</span></td></tr>
+        <tr><td>5.9</td><td>Performance-linked incentives (non-KMP)</td><td>Dept Head</td><td>CFO &amp; GMHR / CEO / GCOO</td><td><span class="pill p-purple">GCEO</span></td></tr>
+        <tr><td>5.10</td><td>Staff Advance — up to 1 month salary (recoverable)</td><td>Staff</td><td>GMHR, CFO</td><td><span class="pill p-green">CEO</span></td></tr>
+        <tr><td>5.11–5.13</td><td>Staff Loans / Staff Discount / Credit Billing</td><td colspan="3" style="color:var(--muted);">As per Policy</td></tr>
+        <tr><td>5.14</td><td>Recovery in Instalments — up to ₹1L</td><td>Staff / Doctor</td><td>GMHR</td><td><span class="pill p-blue">CFO</span></td></tr>
+        <tr><td>5.15</td><td>Recovery in Instalments — above ₹1L</td><td>Staff / Doctor</td><td>CFO &amp; GMHR</td><td><span class="pill p-purple">GCEO</span></td></tr>
+        <tr><td>5.16</td><td>External Mgmt / Admin / Accounts / HR Consultants</td><td>GMHR</td><td>CFO</td><td><span class="pill p-purple">GCEO</span></td></tr>
+        <tr><td>5.17</td><td>Org Structure — create / redesignate / restructure non-Board positions</td><td>GMHR</td><td>GCOO</td><td><span class="pill p-purple">GCEO</span></td></tr>
+      </tbody>
+    </table>
+    <div class="key-rule">⚠ <strong>Key Rule:</strong> KMP hiring is a Board-level decision. Non-KMP hiring/dismissal requires GCEO approval. Annual increments and performance incentives always require GCEO approval even when within budget bands.</div>
+  </div>
+  <hr class="soa-divider">
+
+  <!-- SECTION 6: COMMITTEES -->
+  <div class="soa-section">
+    <div class="soa-section-title"><span class="soa-num">6</span> Section 6 — Committee Membership</div>
+    <div class="soa-intro">These standing committees are referenced in approval chains throughout the SoA. Knowing their composition helps you understand who is involved in higher-value approvals.</div>
+    <table class="soa-table">
+      <thead><tr><th>Ref</th><th>Committee</th><th>Members</th></tr></thead>
+      <tbody>
+        <tr><td>6.1</td><td>Procurement Committee</td><td>GCEO, CFO, GCOO, CEO, SCM Head, Biomedical Head. <em>Invitee: Clinical Sponsor when category requires it.</em></td></tr>
+        <tr><td>6.2</td><td>Tariff Committee</td><td>GCEO, CFO, GCOO, CEO, CSO</td></tr>
+        <tr><td>6.3</td><td>Condemnation Committee</td><td>CFO, Stores Head, Biomedical, HoD, GCOO, CEO</td></tr>
+        <tr><td>6.4</td><td>Executive Committee</td><td>Dr Mohammed Iqbal (Chairman), Mr S K Abdulla, Dr H Ramesh, Dr K Chithrathara, Dr Jacob Varughese, Dr Abi Abraham</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- DOCUMENTATION RULES -->
+  <div class="soa-section">
+    <div class="soa-section-title"><span class="soa-num">★</span> Documentation &amp; DocuSign Rules</div>
+    <div class="soa-intro">These rules apply to every Work Order, PO, and approval request sent via DocuSign, regardless of department or value.</div>
+    <div class="callout callout-red" style="margin-bottom:12px;">
+      <strong>Do NOT:</strong> Add handwritten notes or annotations anywhere on the approval page. Send DocuSign to a higher approver than the SoA requires. Assign anyone to the wrong signer column. Split orders to stay below a threshold. Route Biomedical R&amp;M orders to GCOO or GCEO.
+    </div>
+    <div class="callout callout-green">
+      <strong>Always:</strong> Type all content — no handwriting allowed. Clearly state the scope of work in the order. Verify the ₹ value band before creating the DocuSign envelope. Assign each signer to the correct SoA column (Initiate / Recommend / Approve). Confirm all recommend steps are completed before the envelope reaches the Approve authority.
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top:30px;">
+    <button class="btn btn-dark" style="padding:13px 36px; font-size:15px;" onclick="showTab('screen-intro')">← Go to Assessment →</button>
+  </div>
+
+</div><!-- /screen-soa -->
+
+<!-- ──────────── SCREEN: QUIZ ──────────── -->
+<div class="screen" id="screen-quiz">
+  <div class="quiz-dept-label">
+    <span class="q-badge" id="quiz-dept-badge">—</span>
+    <span class="q-title">SoA Compliance Assessment</span>
+  </div>
+  <div class="prog-row">
+    <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+    <div class="prog-text" id="prog-text">Question 1 of 10</div>
+  </div>
+  <div id="q-container"></div>
+  <div class="q-nav">
+    <button class="btn btn-ghost" id="btn-prev" onclick="prevQ()" disabled>← Previous</button>
+    <button class="btn btn-primary" id="btn-next" onclick="nextQ()">Next →</button>
+  </div>
+</div>
+
+<!-- ──────────── SCREEN: SCORE ──────────── -->
+<div class="screen" id="screen-score">
+  <div class="score-wrap">
+    <div class="score-circle">
+      <div class="score-num" id="sc-num">—</div>
+      <div class="score-denom">out of 10</div>
+    </div>
+    <div class="sc-msg" id="sc-msg">—</div>
+    <div class="sc-sub" id="sc-sub">—</div>
+    <div class="cert-box" id="cert-box" style="display:none;">
+      <div class="ct">Certificate of Completion</div>
+      <div class="cn" id="cert-dept">—</div>
+      <div class="cd" id="cert-date">—</div>
+    </div>
+    <div class="score-actions">
+      <button class="btn btn-ghost" onclick="retryQuiz()">Retry Assessment</button>
+      <button class="btn btn-dark" onclick="goHome()">Change Department</button>
+      <button class="btn btn-primary" onclick="showTab('screen-soa')">Review SoA</button>
+    </div>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<footer>Lakeshore Hospital and Research Centre Limited &nbsp;|&nbsp; Financial SoA — May 2026 &nbsp;|&nbsp; Internal Training Use Only &nbsp;|&nbsp; Approved by GCEO Abhishek Poduri, 19 May 2026</footer>
+
+<script>
+// ── QUESTION BANK ──
+const QB = {
+  general: [
+    { q:"What is the Schedule of Authority (SoA)?", opts:["A list of employee grades and salaries","The official document defining who can initiate, recommend, and approve each financial transaction","A calendar of scheduled meetings","A procurement catalogue of approved vendors"], ans:1, exp:"The SoA is the governing document — approved by GCEO Abhishek Poduri on 19 May 2026 — that assigns Initiate, Recommend, and Approve authority to specific roles for every category of financial transaction." },
+    { q:"A Work Order is being sent via DocuSign. How should the final approver be selected?", opts:["Always route to GCEO for all Work Orders to be safe","Select the approver based on the value band specified in SoA Section 2.7–2.10","Route to the most senior person available at the time","Ask the vendor to suggest who should approve"], ans:1, exp:"The SoA defines four value bands for Work Orders (up to ₹2L → CFO; ₹2L–₹5L → CEO; ₹5L–₹10L → GCOO; ₹10L+ → GCEO). Always match the order value to the correct band." },
+    { q:"For which minimum Work Order value is the GCEO's DocuSign approval required?", opts:["₹5 Lakh","₹7 Lakh","₹10 Lakh and above","Any amount — GCEO must always be in the chain"], ans:2, exp:"Per SoA ref 2.10, the GCEO is the final approver only for Work/Service Orders of ₹10 Lakh and above. Routing orders below this threshold to the GCEO is a process violation." },
+    { q:"What are the three roles defined in every SoA approval line?", opts:["Requester, Checker, Payer","Initiate, Recommend, Approve","Propose, Review, Sign","Raise, Escalate, Close"], ans:1, exp:"Every SoA line has three columns: Initiate (who raises the request), Recommend (who endorses it), and Approve (the final authority). DocuSign should only be addressed to the Approve column holder." },
+    { q:"The GCEO has raised a concern about receiving DocuSign requests for orders that don't require his approval. What is the correct response?", opts:["Continue routing all orders to GCEO as a safeguard","Check the SoA table and route only to the authority for the applicable value band","Wait for Finance to confirm routing before sending","Skip DocuSign and use physical signatures instead"], ans:1, exp:"The SoA is the single source of truth for routing. Each team must check the order value and category against the SoA and route only to the correct approver — not higher." },
+    { q:"What documentation standard must be followed when preparing approval pages for DocuSign?", opts:["Handwritten notes are acceptable if they are signed","All content must be typed; handwritten notes on approval pages are not acceptable","Notes may be handwritten if in ink and dated","Only the scope needs to be typed; other notes can be handwritten"], ans:1, exp:"The GCEO explicitly flagged this: approval pages must be entirely typed. Handwritten annotations are not acceptable and will result in the document being returned." },
+    { q:"A Work/Service Order is raised for ₹9 Lakh. Who is the final approver?", opts:["CFO","CEO","GCOO","GCEO"], ans:2, exp:"₹9L falls in the ₹5L–₹10L band (SoA ref 2.9). The final approver is GCOO. GCEO approval is only required for ₹10L and above." },
+    { q:"Is it acceptable to split a ₹12 Lakh Work Order into two ₹6 Lakh orders to avoid GCEO approval?", opts:["Yes, if the work can genuinely be split","Yes, if both orders are raised on different dates","No — bill-splitting to circumvent a threshold is explicitly prohibited","No, but acceptable if the CFO approves the split"], ans:2, exp:"The SoA explicitly states that bill-splitting to circumvent a tier threshold is not permitted. This applies to both discounts and procurement. Doing so is a compliance violation." },
+    { q:"The SoA was approved and signed by which authority, and on what date?", opts:["CFO Jithin P, 1 April 2026","GCOO Anies T, 15 May 2026","GCEO Abhishek Poduri, 19 May 2026","Board of Directors, 31 March 2026"], ans:2, exp:"The Financial Schedule of Authority (May 2026) was approved and signed by GCEO Abhishek Poduri on 19 May 2026, and co-signed by CFO Jithin Pallikandy." },
+    { q:"When assigning signers in DocuSign, what must you verify before creating the envelope?", opts:["That the vendor has a DocuSign account","That each signer is in the correct SoA column and the value band has been correctly identified","That all signatures are collected on the same day","That the GCEO has been notified regardless of approval level"], ans:1, exp:"Before creating a DocuSign envelope, verify: (1) the correct SoA value band, (2) each signer is placed in their correct column, and (3) no one is added who is not in the SoA chain for that category." }
+  ],
+  hr: [
+    { q:"Salary fixation within minimum wages and up to ₹5 Lakh per month — who is the final approver?", opts:["CFO","GCOO","CEO","GCEO"], ans:1, exp:"Per SoA ref 5.1, salary fixation within Board-approved bands up to ₹5L/month is approved by GCOO, with GMHR initiating and CFO & CEO recommending." },
+    { q:"For salary fixation between ₹5L and ₹10L per month (non-KMP), who approves?", opts:["CFO","GCOO","GCEO","Remuneration Committee"], ans:2, exp:"Per SoA ref 5.2, for non-KMP salary above ₹5L–₹10L/month, the GCEO is the final approver, with GMHR initiating and CFO, CEO, GCOO recommending." },
+    { q:"Who approves KMP hiring, salary fixation, and structuring?", opts:["GCEO","GCOO + GCEO","Nomination & Remuneration Committee → Board","CFO and GCEO jointly"], ans:2, exp:"Per SoA ref 5.3, KMP hiring and salary fixation is approved by the Board, with the Nomination & Remuneration Committee recommending. This is the highest level of HR authority." },
+    { q:"A staff member requests an advance of one month's salary (recoverable). Who must approve this?", opts:["CFO","GMHR","CEO","GCOO"], ans:2, exp:"Per SoA ref 5.10, staff advances of up to one month's salary (recoverable) are approved by CEO, with Staff initiating and GMHR & CFO recommending." },
+    { q:"Staff welfare expenses above ₹10,000 — who is the final approver?", opts:["CFO","CEO","GCOO","GCEO"], ans:2, exp:"Per SoA ref 5.7, staff welfare expenses above ₹10,000 are approved by GCOO, with HoD initiating and GMHR/CFO/CEO recommending. For up to ₹10,000, CEO approves (ref 5.6)." },
+    { q:"Recovery of a loan in instalments — if the amount is above ₹1 Lakh, who approves?", opts:["CFO","GMHR","CEO","GCEO"], ans:3, exp:"Per SoA ref 5.15, recovery in instalments above ₹1L is approved by GCEO. For up to ₹1L (ref 5.14), CFO approves." },
+    { q:"Hiring, suspension, or dismissal of non-KMP staff — who is the final approver?", opts:["CFO","CEO","GCOO","GCEO"], ans:3, exp:"Per SoA ref 5.4, hiring/suspension/dismissal of non-KMP staff is approved by GCEO, with HoD/GMHR initiating and CFO, CEO, GCOO recommending." },
+    { q:"Payment of overtime and shift/leave/holiday policy — who is the final approver?", opts:["CEO","GCOO","CFO","HoD alone"], ans:1, exp:"Per SoA ref 5.5, overtime payment and related policy within statutory limits is approved by GCOO, with HoD initiating and CFO & CEO recommending." },
+    { q:"Annual increments — within 10% of Board-approved payroll outlay — who approves?", opts:["GCOO","GCEO","Board","CFO alone"], ans:1, exp:"Per SoA ref 5.8, annual increments within 10% of Board-approved outlay are approved by GCEO, with Dept Head initiating and CFO & GMHR / CEO / GCOO recommending." },
+    { q:"Creating, redesignating, or restructuring a non-Board organisational position — who is the final approver?", opts:["CFO","GCOO","GCEO","Board"], ans:2, exp:"Per SoA ref 5.17, organisational structure changes for non-Board positions are approved by GCEO, with GMHR initiating and GCOO recommending." }
+  ],
+  finance: [
+    { q:"A patient bill discount of ₹8,500 is requested. Who is the final approver per the SoA?", opts:["CFO","GCOO","CEO","GCEO"], ans:1, exp:"Per SoA ref 1.5, patient bill discounts up to ₹10,000 are approved by GCOO. CFO only approves discounts up to ₹2,500 (ref 1.4)." },
+    { q:"A patient bill discount exceeding ₹10,000 is requested. Who must give the final approval?", opts:["GCOO","CEO","CFO","GCEO"], ans:3, exp:"Per SoA ref 1.6, discounts above ₹10,000 require GCEO approval, with CFO, CEO, and GCOO all in the recommend chain." },
+    { q:"Debtors disallowance of an unlimited amount — who is the final approver?", opts:["CFO","GCOO","CEO","GCEO"], ans:3, exp:"Per SoA ref 1.9, unlimited debtors disallowance is approved by GCEO. For disallowances within 3%/₹10K, CFO approves (ref 1.7)." },
+    { q:"An invoice for Opex purchases (within an approved PO/WO) is presented. Who approves it?", opts:["CEO","GCOO","CFO","Finance Team alone"], ans:2, exp:"Per SoA ref 3.1, Opex invoices within approved PO/WO are approved by CFO, with Stores Head/Engineering initiating and Finance Team recommending." },
+    { q:"Investment of surplus funds in Fixed Deposits with scheduled commercial banks — who is the final approver?", opts:["CFO","CEO","GCOO","GCEO"], ans:3, exp:"Per SoA ref 4.7, FD/CD investments with scheduled commercial banks require GCEO approval, with Finance Team initiating and CFO + GCOO/CEO recommending." },
+    { q:"Tariff revision beyond the +30% / −15% band from the Board-approved tariff — who approves?", opts:["GCEO alone","Tariff Committee + GCEO","Board","CFO and CEO"], ans:2, exp:"Per SoA ref 1.2, tariff revision beyond the +30%/−15% band is approved by the Board, with Tariff Committee/GCEO recommending." },
+    { q:"Fund transfers within banks for day-to-day cash management — who approves?", opts:["Finance Team alone","CFO","CEO","GCOO"], ans:1, exp:"Per SoA ref 4.6, intra-bank fund transfers for day-to-day management are approved by CFO, with Finance Team recommending." },
+    { q:"A patient cash refund of ₹8,000 (IP/OP) is being processed. Who must approve?", opts:["Billing Manager alone","CFO","CEO","GCOO"], ans:1, exp:"Per SoA ref 4.11, cash payments for patient refunds up to ₹9,999 are approved by CFO, with Doctor initiating and Billing Manager recommending." },
+    { q:"Which correctly describes the debtors disallowance limit where CFO is the final approver?", opts:["Unlimited","Up to 5% or ₹20,000 of the bill (lower)","Up to 3% or ₹10,000 of the bill (lower)","Up to 10% of the bill"], ans:2, exp:"Per SoA ref 1.7, CFO approves debtors disallowance up to 3% or ₹10,000 of the bill (whichever is lower). GCOO approves up to 5%/₹20,000, and GCEO approves unlimited." },
+    { q:"An overall Annual Budget is being prepared for Board approval. Who initiates this?", opts:["GMHR and SCM Head","CFO and CEO","GCOO and GCEO","Tariff Committee"], ans:1, exp:"Per SoA ref 4.1, the Overall Annual Budget is initiated by CFO and CEO, with GCOO and GCEO recommending, and the Board giving final approval." }
+  ],
+  stores: [
+    { q:"A Rate Contract for a single item worth ₹6 Lakh is being finalised. Who is the final approver?", opts:["GCOO","GCEO","CEO","CFO"], ans:1, exp:"Per SoA ref 2.1, rate contracts for ₹5L and above in a single item are approved by GCEO." },
+    { q:"A Rate Contract for a single item worth ₹4 Lakh is to be signed. Who approves?", opts:["CFO","CEO","GCOO","GCEO"], ans:2, exp:"Per SoA ref 2.2, rate contracts up to ₹5L in a single item are approved by GCOO, with SCM Head initiating and CFO & CEO recommending." },
+    { q:"A Purchase Order of ₹1.8 Lakh is being released. Who is the final approver?", opts:["CEO","CFO","SCM Head alone","Finance Team alone"], ans:1, exp:"Per SoA ref 2.3, POs up to ₹2L are approved by CFO, with SCM Head initiating and Finance Team recommending." },
+    { q:"A Purchase Order of ₹3.5 Lakh is being raised. Who approves?", opts:["CFO","CEO","GCOO","GCEO"], ans:1, exp:"Per SoA ref 2.4, POs between ₹2L and ₹5L are approved by CEO, with SCM Head initiating and CFO recommending." },
+    { q:"A Purchase Order of ₹8 Lakh is being raised. Who is the final approver?", opts:["CFO","CEO","GCOO","GCEO"], ans:2, exp:"Per SoA ref 2.5, POs between ₹5L and ₹10L are approved by GCOO, with SCM Head initiating and CFO & CEO recommending." },
+    { q:"An existing vendor contract needs to be renegotiated. Who gives the final approval?", opts:["CFO","CEO","GCOO","GCEO"], ans:2, exp:"Per SoA ref 2.11, vendor renegotiation/restructuring/termination is approved by GCOO, with SCM Head initiating and CFO & CEO recommending." },
+    { q:"Who initiates a Work Order under the SoA for orders above ₹2 Lakh?", opts:["Finance Team","SCM Head only","User Department","GCOO"], ans:2, exp:"For Work/Service Orders above ₹2L (refs 2.8–2.10), the Initiate role belongs to the User Department. For WOs up to ₹2L (ref 2.7), SCM Head initiates." },
+    { q:"Which of the following correctly lists the members of the Procurement Committee?", opts:["CFO, CEO, SCM Head only","GCEO, CFO, GCOO, CEO, SCM Head, Biomedical Head","GCEO, CFO, GCOO only","SCM Head, Biomedical Head, HoD"], ans:1, exp:"Per SoA ref 6.1, the Procurement Committee consists of GCEO, CFO, GCOO, CEO, SCM Head, and Biomedical Head. Clinical Sponsor is an invitee when the category requires it." },
+    { q:"A Purchase Order above ₹10 Lakh is to be raised. What is the correct approval chain?", opts:["SCM Head initiates → CFO, CEO approve → GCEO signs","SCM Head initiates → CFO, CEO, GCOO recommend → GCEO approves","SCM Head initiates → GCEO approves directly","Finance Team initiates → CFO, GCEO approve"], ans:1, exp:"Per SoA ref 2.6, POs above ₹10L: SCM Head initiates, CFO/CEO/GCOO recommend, and GCEO is the final approver." },
+    { q:"For a Work Order of ₹2.5 Lakh, who should the DocuSign be addressed to for final approval?", opts:["CFO","CEO","GCOO","GCEO"], ans:1, exp:"Per SoA ref 2.8, Work/Service Orders between ₹2L and ₹5L are approved by CEO." }
+  ],
+  biomedical: [
+    { q:"A DocuSign is being raised for R&M of a medical CT scanner (any value). Who is the final approver?", opts:["GCOO","GCEO","CEO","CFO"], ans:2, exp:"Per SoA ref 3.6, R&M of Medical Equipment is always approved by CEO, regardless of invoice amount. GCOO and GCEO are not in this chain." },
+    { q:"Who initiates a DocuSign for R&M of Medical Equipment?", opts:["SCM Head only","Finance Team","HoD and Biomedical","GCOO"], ans:2, exp:"Per SoA ref 3.6, the Initiate role for R&M of Medical Equipment belongs to HoD and Biomedical jointly." },
+    { q:"The GCEO raised a specific concern about Biomedical DocuSign requests. What was the issue?", opts:["Invoices were raised without HoD sign-off","Abhishek was being asked to sign in the GCOO column — incorrectly","Biomedical orders were raised without vendor approval","Lab testing orders were being split to avoid thresholds"], ans:1, exp:"Abhishek specifically flagged that for Biomedical orders he was being asked to sign in the GCOO column, which is incorrect. He should only appear when the value band or category requires GCEO approval." },
+    { q:"Lab Testing (outsourcing of billable services) — who approves the order?", opts:["CFO","GCOO","CEO","GCEO"], ans:2, exp:"Per SoA ref 2.18, Lab Testing outsourcing is approved by CEO, with HoD, SCM Head & Biomedical initiating and CFO recommending." },
+    { q:"Capital expenditure within EC-approved budget — who is the final approver?", opts:["Executive Committee","GCEO","Board","CFO"], ans:1, exp:"Per SoA ref 4.3, Capex within EC-approved budget is approved by GCEO, with Procurement Committee recommending." },
+    { q:"Unbudgeted capital expenditure — who gives the final approval?", opts:["GCEO","Executive Committee","Board","GCOO"], ans:2, exp:"Per SoA ref 4.4, unbudgeted Capex is approved by the Board, with GCEO recommending." },
+    { q:"A Work Order for biomedical equipment maintenance is valued at ₹8 Lakh. Who approves the WO?", opts:["CEO","CFO","GCOO","GCEO"], ans:2, exp:"A WO of ₹8L falls in the ₹5L–₹10L band (SoA ref 2.9) — approved by GCOO. Note: the separate invoice for R&M (ref 3.6) goes to CEO. WO and invoice chains differ." },
+    { q:"Capital expenditure within the Board-approved annual budget — who approves?", opts:["GCEO","Board","CFO and CEO jointly","Executive Committee"], ans:3, exp:"Per SoA ref 4.2, Capex within approved annual budget is approved by the Executive Committee." },
+    { q:"Who are the members of the Procurement Committee relevant to Biomedical purchases?", opts:["CFO, CEO, SCM Head only","GCEO, CFO, GCOO, CEO, SCM Head, Biomedical Head (Clinical Sponsor as invitee)","Biomedical Head and GCOO only","SCM Head, Biomedical Head, Finance Team"], ans:1, exp:"Per SoA ref 6.1, the Procurement Committee includes GCEO, CFO, GCOO, CEO, SCM Head, and Biomedical Head. The Clinical Sponsor is invited for specialised biomedical categories." },
+    { q:"For a Capex item within approved budget, which role should initiate the DocuSign workflow?", opts:["SCM Head alone","Finance Team","User Department, Biomedical, or SCM Head","CEO directly"], ans:2, exp:"Per SoA ref 4.2, Capex within approved budget is initiated by User Department, Biomedical, or SCM Head." }
+  ],
+  engineering: [
+    { q:"A utility bill (electricity) of ₹4.2 Lakh is presented for approval. Who approves it?", opts:["HoD alone","Finance Team","CFO","CEO"], ans:2, exp:"Per SoA ref 3.7, utilities up to ₹5L are approved by CFO, with HoD initiating and Finance Team recommending." },
+    { q:"A utility bill of ₹7.5 Lakh is presented. Who is the final approver?", opts:["CFO","CEO","GCOO","GCEO"], ans:1, exp:"Per SoA ref 3.8, utilities between ₹5L and ₹10L are approved by CEO, with HoD initiating and CFO recommending." },
+    { q:"A utility bill of ₹12 Lakh is presented. Who approves?", opts:["CEO","GCOO","GCEO","CFO"], ans:1, exp:"Per SoA ref 3.9, utilities above ₹10L are approved by GCOO, with HoD initiating and CFO & CEO recommending." },
+    { q:"A rent invoice of ₹3.8 Lakh is presented. Who approves?", opts:["CFO","CEO","GCOO","GCEO"], ans:1, exp:"Per SoA ref 3.10, rent up to ₹5L is approved by CEO, with GMHR/Facilities initiating and CFO recommending." },
+    { q:"A rent invoice above ₹5 Lakh is to be approved. Who is the final authority?", opts:["CEO","GCOO","GCEO","CFO"], ans:1, exp:"Per SoA ref 3.11, rent above ₹5L is approved by GCOO, with GMHR/Facilities initiating and CFO & CEO recommending." },
+    { q:"A Work Order of ₹1.5 Lakh for a plumbing repair is raised. Who approves?", opts:["SCM Head alone","Finance Team","CFO","CEO"], ans:2, exp:"Per SoA ref 2.7, Work/Service Orders up to ₹2L are approved by CFO, with SCM Head initiating and Finance Team recommending." },
+    { q:"A monthly FM/Housekeeping outsourcing invoice of ₹4L is presented. Who approves?", opts:["CFO","CEO","GCOO","HoD alone"], ans:1, exp:"Per SoA ref 3.3, outsourcing invoices (HK, Security, F&B, Laundry, Catering, FM etc.) are approved by CEO, with User Dept initiating and CFO recommending." },
+    { q:"Capital expenditure within the approved annual budget — who approves?", opts:["GCEO","Board","CFO and CEO","Executive Committee"], ans:3, exp:"Per SoA ref 4.2, Capex within approved budget is approved by the Executive Committee." },
+    { q:"A Work Order for ₹6.5 Lakh for electrical rewiring is being raised. What is the correct approval chain?", opts:["User Dept → Finance Team & CFO recommend → GCOO approves","SCM Head → Finance Team → CFO approves","User Dept → SCM Head, CFO, CEO recommend → GCOO approves","User Dept → CFO → CEO approves"], ans:2, exp:"Per SoA ref 2.9, Work Orders ₹5L–₹10L: User Dept initiates, SCM Head + CFO + CEO recommend, GCOO is the final approver." },
+    { q:"An invoice for a Capex purchase (within an approved PO) is submitted. Who approves the invoice?", opts:["CEO","GCOO","CFO","Engineering Head alone"], ans:2, exp:"Per SoA ref 3.2, Capex invoices within an approved PO/WO are approved by CFO, with Stores/Biomedical/Engineering initiating and Finance Team recommending." }
+  ],
+  purchase: [
+    { q:"A Work Order of ₹4 Lakh is to be raised. Who approves it?", opts:["CFO","CEO","GCOO","GCEO"], ans:1, exp:"Per SoA ref 2.8, Work/Service Orders between ₹2L and ₹5L are approved by CEO." },
+    { q:"Professional Services — who is the final approver?", opts:["CEO","GCOO","CFO","GCEO"], ans:3, exp:"Per SoA ref 2.14, Professional Services are always approved by GCEO, with User Dept/SCM Head initiating and CFO & GCOO recommending." },
+    { q:"IT Solutions, Op-tech platforms & Support — up to ₹1 Crore per system. Who approves?", opts:["CEO","CFO","GCOO","GCEO"], ans:3, exp:"Per SoA ref 2.17, IT Solutions up to ₹1Cr per system are approved by GCEO, with SCM Head and IT Head initiating and CFO, CSO & GCOO recommending." },
+    { q:"Marketing spend of ₹4 Lakh per month per agency — who approves?", opts:["GCOO","GCEO","CEO","CFO"], ans:0, exp:"Per SoA ref 2.12, marketing spend up to ₹5L per month per agency is approved by GCOO." },
+    { q:"Marketing spend of ₹7 Lakh per month per agency — who must approve?", opts:["GCOO","CEO","CFO","GCEO"], ans:3, exp:"Per SoA ref 2.13, marketing spend between ₹5L and ₹10L per month per agency is approved by GCEO." },
+    { q:"A Clinical Consultant fee of ₹8 Lakh per month is being finalised. Who approves?", opts:["CEO","GCOO","GCEO","Remuneration Committee"], ans:2, exp:"Per SoA ref 2.15, Clinical Consultant fees up to ₹10L per month are approved by GCEO." },
+    { q:"A Clinical Consultant fee exceeds ₹10 Lakh per month. Who must approve?", opts:["GCEO alone","GCOO + GCEO","Remuneration Committee / Board","CFO + GCEO"], ans:2, exp:"Per SoA ref 2.16, clinical consultant fees above ₹10L/month are approved by the Remuneration Committee/Board — the highest level." },
+    { q:"A Work Order for ₹11 Lakh is raised. What is the complete approval chain?", opts:["User Dept → SCM Head, CFO, CEO, GCOO recommend → GCEO approves","SCM Head → CFO → CEO → GCEO","User Dept → CFO → GCEO","SCM Head → GCOO → GCEO"], ans:0, exp:"Per SoA ref 2.10, WOs ₹10L and above: User Dept initiates; SCM Head, CFO, CEO, and GCOO all recommend; GCEO is the final approver." },
+    { q:"Lab testing outsourcing (billable services) — who approves?", opts:["CFO","CEO","GCOO","GCEO"], ans:1, exp:"Per SoA ref 2.18, Lab Testing outsourcing is approved by CEO, with HoD, SCM Head & Biomedical initiating and CFO recommending." },
+    { q:"A DocuSign WO is returned incomplete. What is the most likely reason per GCEO's concerns?", opts:["The vendor hasn't signed","The scope is not clearly typed out, or there are handwritten notes on the approval page","The PO number is missing from the system","Finance hasn't received the invoice yet"], ans:1, exp:"The GCEO specifically flagged: (1) handwritten notes on approval pages, and (2) unclear scope of work. All approval page content must be typed, and scope must be clearly stated." }
+  ]
+};
+
+// ── STATE ──
+let selectedDept = null;
+let currentQIndex = 0;
+let userAnswers = [];
+let confirmed = [];
+
+function showTab(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  const map = { 'screen-intro': 0, 'screen-soa': 1, 'screen-quiz': 2 };
+  const tabs = document.querySelectorAll('.nav-tab');
+  if (map[id] !== undefined) tabs[map[id]].classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function selectDept(card) {
+  document.querySelectorAll('.dept-card').forEach(c => c.classList.remove('selected'));
+  card.classList.add('selected');
+  selectedDept = card.dataset.dept;
+  document.getElementById('start-btn').classList.add('visible');
+}
+
+function startQuiz() {
+  if (!selectedDept) return;
+  currentQIndex = 0;
+  userAnswers = new Array(10).fill(-1);
+  confirmed = new Array(10).fill(false);
+  document.getElementById('tab-quiz').style.display = '';
+  renderQuestion();
+  showTab('screen-quiz');
+  const names = { general:'General', hr:'HR', finance:'Finance', stores:'Stores / SCM', biomedical:'Biomedical', engineering:'Engineering', purchase:'Purchase' };
+  document.getElementById('quiz-dept-badge').textContent = names[selectedDept];
+}
+
+function renderQuestion() {
+  const qs = QB[selectedDept];
+  const q = qs[currentQIndex];
+  const total = qs.length;
+  document.getElementById('prog-fill').style.width = ((currentQIndex+1)/total*100)+'%';
+  document.getElementById('prog-text').textContent = 'Question '+(currentQIndex+1)+' of '+total;
+  const done = confirmed[currentQIndex];
+  const chosen = userAnswers[currentQIndex];
+  let html = '<div class="q-card"><div class="q-num">Question '+(currentQIndex+1)+' of '+total+'</div><div class="q-text">'+q.q+'</div><div class="options">';
+  ['A','B','C','D'].forEach((ltr,i) => {
+    let cls = 'opt'+(done?' disabled':'');
+    if (done) { if (i===q.ans) cls+=' correct'; else if (i===chosen && chosen!==q.ans) cls+=' wrong'; }
+    const onclick = done ? '' : 'onclick="chooseOpt('+i+')"';
+    html += '<div class="'+cls+'" '+onclick+'><span class="ltr">'+ltr+'</span><span>'+q.opts[i]+'</span></div>';
+  });
+  html += '</div>';
+  if (done) {
+    const ok = chosen===q.ans;
+    html += '<div class="feedback show '+(ok?'ok':'bad')+'">'+(ok?'✔ Correct! — ':'✖ Incorrect. — ')+q.exp+'</div>';
+  }
+  html += '</div>';
+  document.getElementById('q-container').innerHTML = html;
+  document.getElementById('btn-prev').disabled = currentQIndex===0;
+  const isLast = currentQIndex===total-1;
+  const btn = document.getElementById('btn-next');
+  btn.disabled = false;
+  if (isLast && done && confirmed.every(Boolean)) { btn.textContent='View Results →'; btn.onclick=showResults; }
+  else { btn.textContent=isLast?'Submit':'Next →'; btn.onclick=nextQ; }
+}
+
+function chooseOpt(i) {
+  if (confirmed[currentQIndex]) return;
+  userAnswers[currentQIndex]=i; confirmed[currentQIndex]=true; renderQuestion();
+}
+
+function nextQ() {
+  if (!confirmed[currentQIndex]) return;
+  const qs = QB[selectedDept];
+  if (currentQIndex<qs.length-1) { currentQIndex++; renderQuestion(); }
+  else if (confirmed.every(Boolean)) showResults();
+}
+
+function prevQ() { if (currentQIndex>0) { currentQIndex--; renderQuestion(); } }
+
+function showResults() {
+  const qs = QB[selectedDept];
+  const score = userAnswers.reduce((a,v,i)=>a+(v===qs[i].ans?1:0),0);
+  document.getElementById('sc-num').textContent=score;
+  const names={general:'General',hr:'Human Resources',finance:'Finance',stores:'Stores / SCM',biomedical:'Biomedical',engineering:'Engineering',purchase:'Purchase'};
+  let msg,sub;
+  if(score===10){msg='🎉 Perfect Score!';sub='Excellent. You have a thorough understanding of the SoA for your department.';}
+  else if(score>=8){msg='✔ Strong Pass';sub='Good work. Review the questions you missed and ensure you apply these rules in your next DocuSign submission.';}
+  else if(score>=6){msg='⚠ Borderline — Review Required';sub='Please re-read the SoA reference section for your department and retake the assessment.';}
+  else{msg='✖ Needs Improvement';sub='Please study the SoA carefully using the Study tab and retake. Accurate routing is essential to avoid compliance issues and delays.';}
+  document.getElementById('sc-msg').textContent=msg;
+  document.getElementById('sc-sub').textContent=sub;
+  const cert=document.getElementById('cert-box');
+  if(score>=8){
+    cert.style.display='block';
+    document.getElementById('cert-dept').textContent=names[selectedDept]+' Department — SoA Training';
+    const d=new Date();
+    document.getElementById('cert-date').textContent='Completed: '+d.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})+' · Score: '+score+'/10';
+  } else { cert.style.display='none'; }
+  showTab('screen-score');
+}
+
+function retryQuiz() {
+  currentQIndex=0; userAnswers=new Array(10).fill(-1); confirmed=new Array(10).fill(false);
+  renderQuestion(); showTab('screen-quiz');
+}
+
+function goHome() {
+  selectedDept=null;
+  document.querySelectorAll('.dept-card').forEach(c=>c.classList.remove('selected'));
+  document.getElementById('start-btn').classList.remove('visible');
+  document.getElementById('tab-quiz').style.display='none';
+  showTab('screen-intro');
+}
+</script>
+</body>
+</html>
